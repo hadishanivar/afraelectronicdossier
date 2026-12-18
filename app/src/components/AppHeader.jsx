@@ -129,15 +129,20 @@ const AppHeader = ({ menu }) => {
 					</Typography>
 				</Box>
 
-				{/* Desktop navigation */}
+				{/* Desktop navigation — scrolls instead of clipping on
+				    narrow desktop widths */}
 				<Box
 					sx={{
 						display: { xs: 'none', md: 'flex' },
 						flexGrow: 1,
+						minWidth: 0,
 						gap: 0.5,
 						justifyContent: 'center',
 						alignItems: 'center',
-						overflow: 'hidden',
+						overflowX: 'auto',
+						scrollbarWidth: 'none',
+						'&::-webkit-scrollbar': { display: 'none' },
+					 py: 0.5,
 					}}>
 					{menu?.map(item => {
 						const active = isActive(item.href);
@@ -151,16 +156,17 @@ const AppHeader = ({ menu }) => {
 									sx={{
 										display: 'flex',
 										alignItems: 'center',
-										gap: 0.75,
+										gap: 0.6,
 										border: 'none',
+										flexShrink: 0,
 										bgcolor: active
 											? 'rgba(255, 255, 255, 0.2)'
 											: 'transparent',
 										color: 'white',
 										fontFamily: 'inherit',
-										fontSize: '0.9rem',
+										fontSize: '0.875rem',
 										fontWeight: active ? 800 : 500,
-										padding: '7px 14px',
+										padding: '7px 12px',
 										borderRadius: 999,
 										cursor: 'pointer',
 										whiteSpace: 'nowrap',
@@ -171,7 +177,7 @@ const AppHeader = ({ menu }) => {
 												: 'rgba(255, 255, 255, 0.12)',
 										},
 									}}>
-									{Icon && <Icon sx={{ fontSize: 19 }} />}
+									{Icon && <Icon sx={{ fontSize: 18 }} />}
 									{item.title}
 								</Box>
 							</Tooltip>
@@ -188,11 +194,12 @@ const AppHeader = ({ menu }) => {
 					variant='outlined'
 					label={roleLabels[role] || role}
 					sx={{
-						display: { xs: 'none', sm: 'flex' },
+						display: { xs: 'none', xl: 'flex' },
 						color: 'white',
 						borderColor: 'rgba(255, 255, 255, 0.4)',
 						bgcolor: 'rgba(255, 255, 255, 0.08)',
 						fontWeight: 700,
+						flexShrink: 0,
 					}}
 				/>
 

@@ -113,7 +113,7 @@ const Theme = ({ children }) => {
 					},
 					MuiMenu: {
 						styleOverrides: {
-							paper: { borderRadius: 10, mt: 1 },
+							paper: { borderRadius: 10, marginTop: 8 },
 						},
 					},
 					MuiMenuItem: {

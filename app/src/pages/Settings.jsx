@@ -288,7 +288,7 @@ const Settings = () => {
 							subtitle='مدیریت کاربران، ظرفیت پذیرش و پیکربندی سیستم'
 						/>
 					</Grid>
-					<Grid size={6}>
+					<Grid size={{ xs: 12, md: 6 }}>
 						<Typography variant='h6'>ظرفیت پذیرش</Typography>
 						<Grid
                             container
@@ -302,12 +302,12 @@ const Settings = () => {
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-                                size={4}>
+                                size={{ xs: 12, sm: 6, md: 4 }}>
 								<Typography variant='body1'>
 									تعداد پرونده متادون
 								</Typography>
 							</Grid>
-							<Grid size={4}>
+							<Grid size={{ xs: 12, sm: 6, md: 4 }}>
 								<TextField
 									value={capacity.Metadon}
 									onChange={e =>
@@ -326,12 +326,12 @@ const Settings = () => {
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-                                size={4}>
+                                size={{ xs: 12, sm: 6, md: 4 }}>
 								<Typography variant='body1'>
 									تعداد پرونده بوپرو
 								</Typography>
 							</Grid>
-							<Grid size={4}>
+							<Grid size={{ xs: 12, sm: 6, md: 4 }}>
 								<TextField
 									value={capacity.B2}
 									onChange={e =>
@@ -350,12 +350,12 @@ const Settings = () => {
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-                                size={4}>
+                                size={{ xs: 12, sm: 6, md: 4 }}>
 								<Typography variant='body1'>
 									تعداد پرونده اوپیوم
 								</Typography>
 							</Grid>
-							<Grid size={4}>
+							<Grid size={{ xs: 12, sm: 6, md: 4 }}>
 								<TextField
 									value={capacity.Opium}
 									onChange={e =>
@@ -374,7 +374,7 @@ const Settings = () => {
 									justifyContent: 'flex-end',
 									gap: 2,
 								}}
-                                size={8}>
+                                size={{ xs: 12, sm: 6, md: 8 }}>
 								{canUpdateStorage && (
 									<Button
 										onClick={handleCancelUpdateStorage}
@@ -396,7 +396,7 @@ const Settings = () => {
 							</Grid>
 						</Grid>
 					</Grid>
-					<Grid size={6}>
+					<Grid size={{ xs: 12, md: 6 }}>
 						<Box
 							sx={{
 								display: 'flex',

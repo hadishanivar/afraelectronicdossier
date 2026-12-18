@@ -141,12 +141,20 @@ const ViewPatient = () => {
 					headers: { Authorization: 'Bearer ' + token },
 				});
 				if (response.status < 400) {
-					dispatch({ type: 'init', payload: response.data.data });
+					const patient = response.data?.data;
+					if (!patient || patient.birthDate == null) {
+						notify({
+							type: 'error',
+							msg: 'اطلاعات بیمار یافت نشد.',
+						});
+						return;
+					}
+					dispatch({ type: 'init', payload: patient });
 					patientDataRef.current = patientReducer(null, {
 						type: 'init',
-						payload: response.data.data,
+						payload: patient,
 					});
-					setAttachments(response.data.data.attachment);
+					setAttachments(patient.attachment ?? []);
 				}
 			} catch (error) {
 				notify({
@@ -474,6 +482,9 @@ const ViewPatient = () => {
 													payload: e.target.value,
 												})
 											}>
+											<MenuItem value='none'>
+												-- جنسیت --
+											</MenuItem>
 											<MenuItem value='Male'>
 												آقا
 											</MenuItem>
@@ -518,6 +529,7 @@ const ViewPatient = () => {
 														payload: e.target.value,
 													})
 												}>
+												<MenuItem value='0'>روز</MenuItem>
 												{[...new Array(31)].map(
 													(_, i) => (
 														<MenuItem
@@ -537,6 +549,7 @@ const ViewPatient = () => {
 														payload: e.target.value,
 													})
 												}>
+												<MenuItem value='0'>ماه</MenuItem>
 												{months.map(m => (
 													<MenuItem
 														value={m.id + ''}
@@ -554,6 +567,7 @@ const ViewPatient = () => {
 														payload: e.target.value,
 													})
 												}>
+												<MenuItem value='0'>سال</MenuItem>
 												{[...new Array(100)].map(
 													(_, i) => (
 														<MenuItem

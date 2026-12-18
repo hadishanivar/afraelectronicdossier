@@ -16,7 +16,11 @@ const url =
 
 const globalForPrisma = global;
 
-const adapter = new PrismaMariaDb(url);
+// useTextProtocol: send queries as plain COM_QUERY text instead of the
+// binary prepared-statement path. Besides being simpler, it keeps the
+// driver from holding pool connections open while waiting on prepare/execute
+// responses that can stall (observed as pool exhaustion: active=10 idle=0).
+const adapter = new PrismaMariaDb(url, { useTextProtocol: true });
 
 const prisma = globalForPrisma.prisma || new PrismaClient({ adapter });
 

@@ -1,6 +1,7 @@
 import bcrypt from 'bcrypt';
 import randomstring from 'randomstring';
 import prisma from '../utils/prisma.js';
+import { hashToken } from '../utils/auth.js';
 
 export const createAccessToken = async (req, res) => {
 	const { username, password } = req.body;
@@ -21,8 +22,16 @@ export const createAccessToken = async (req, res) => {
 	} else {
 		if (bcrypt.compareSync(password, user.password)) {
 			const token = randomstring.generate(32);
+			// Prune expired sessions so the token table stays small.
+			await prisma.accessToken.deleteMany({
+				where: {
+					createdAt: {
+						lt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000),
+					},
+				},
+			});
 			await prisma.accessToken.create({
-				data: { userId: user.id, hashed: bcrypt.hashSync(token, 10) },
+				data: { userId: user.id, hashed: hashToken(token) },
 			});
 			res.status(200).json({ token: token, role: user.role });
 			return;

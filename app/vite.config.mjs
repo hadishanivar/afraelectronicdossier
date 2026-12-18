@@ -45,5 +45,9 @@ export default defineConfig({
 		environment: 'jsdom',
 		setupFiles: './src/setupTests.js',
 		globals: true,
+		// Live-backend integration tests need headroom: the first query
+		// after Prisma's pool warms up takes ~2s.
+		testTimeout: 30000,
+		hookTimeout: 30000,
 	},
 });

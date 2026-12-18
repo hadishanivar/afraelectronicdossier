@@ -1,11 +1,19 @@
+import { createHash } from 'node:crypto';
 import prisma from './prisma.js';
-import bcrypt from 'bcrypt';
+
+// Tokens are 32-char high-entropy random strings, so a SHA-256 digest is a
+// safe one-way lookup key. (The previous implementation stored bcrypt hashes
+// and ran bcrypt.compareSync over EVERY access token on every request —
+// dozens of synchronous bcrypt rounds per request, blocking the event loop
+// and adding ~2s of latency that grew with the table.)
+export const hashToken = token =>
+	createHash('sha256').update(token).digest('hex');
 
 export const getUserFromToken = async token => {
-	const tokens = await prisma.accessToken.findMany({
+	return await prisma.accessToken.findFirst({
+		where: { hashed: hashToken(token) },
 		select: {
 			id: true,
-			hashed: true,
 			user: {
 				select: {
 					username: true,
@@ -15,9 +23,4 @@ export const getUserFromToken = async token => {
 			},
 		},
 	});
-
-	return (
-		tokens?.find(item => bcrypt.compareSync(token, item.hashed)) ||
-		undefined
-	);
 };
