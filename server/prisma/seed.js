@@ -21,7 +21,7 @@ const userData = [
 		firstName: 'مدیر',
 		lastName: 'سیستم',
 		username: 'admin',
-		password: bcrypt.hashSync('iE9djbDKQcplAFz6', 10),
+		password: bcrypt.hashSync('admin', 10),
 		role: 'SuperAdmin',
 		state: 'Active',
 	},
