@@ -63,9 +63,18 @@ export const useLogin = () => {
 				sessionStorage.setItem('token', response?.data?.token);
 				sessionStorage.setItem('role', response?.data?.role);
 				return true;
-			} else return false;
-		} catch {
-			return false;
+			} else return 'server';
+		} catch (e) {
+			// Distinguish failure kinds so the UI can show a useful message:
+			// - no `response` => network/CORS/server unreachable
+			// - 401 => wrong username/password or inactive user
+			// - 422 => incomplete credentials
+			// - 5xx => server-side error (e.g. database)
+			if (!e?.response) return 'network';
+			const status = e.response.status;
+			if (status === 401) return 'invalid';
+			if (status === 422) return 'incomplete';
+			return 'server';
 		}
 	};
 };

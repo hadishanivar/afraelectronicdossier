@@ -26,15 +26,26 @@ const Authentication = () => {
 	const [password, setPassword] = useState('');
 	const [isLoading, setIsLoading] = useState(false);
 	const [showAlert, setShowAlert] = useState(false);
+	const [errorKind, setErrorKind] = useState(null);
 	const [isDark, toggleColorScheme] = useColorScheme();
 
 	const commenceLogin = useLogin();
+
+	const errorMessages = {
+		network: 'ارتباط با سرور برقرار نشد. آیا بک‌اند (پورت 4000) در حال اجراست؟',
+		invalid: 'نام کاربری یا رمز عبور اشتباه است.',
+		incomplete: 'نام کاربری و رمز عبور را کامل وارد کنید.',
+		server: 'خطای داخلی سرور. وضعیت دیتابیس را بررسی کنید.',
+	};
 
 	useEffect(() => {
 		if (!isLoading) return;
 		commenceLogin(username, password).then(r => {
 			setIsLoading(false);
-			if (!r) setShowAlert(true);
+			if (r !== true) {
+				setErrorKind(typeof r === 'string' ? r : null);
+				setShowAlert(true);
+			}
 		});
 	}, [isLoading]);
 
@@ -59,7 +70,9 @@ const Authentication = () => {
 					severity='error'
 					variant='filled'
 					onClose={handleCloseAlert}>
-					خطا در اعتبار سنجی. مجددا امتحان کنید.
+					{errorKind && errorMessages[errorKind]
+						? errorMessages[errorKind]
+						: 'خطا در اعتبار سنجی. مجددا امتحان کنید.'}
 				</Alert>
 			</Snackbar>
             <Fade
