@@ -267,30 +267,31 @@ const Settings = () => {
 	];
 
 	return (
-		<>
-			<LoadingOverlay open={isUsersLoading || isStorageLoading} />
-			<EditUser
+        <>
+            <LoadingOverlay open={isUsersLoading || isStorageLoading} />
+            <EditUser
 				userId={editUser}
 				onClose={() => setEditUser(-1)}
 				onSubmit={handleEditUser}
 				data={usersData.find(i => i.id === editUser)}
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						item
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						xs={12}>
+                        size={12}>
 						<Typography
 							variant='h4'
-							fontWeight='bold'>
+							sx={{
+                                fontWeight: 'bold'
+                            }}>
 							تنظیمات
 						</Typography>
 						<Button
@@ -301,29 +302,26 @@ const Settings = () => {
 							صفحه اصلی
 						</Button>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<Typography variant='h6'>ظرفیت پذیرش</Typography>
 						<Grid
-							mt={4}
-							container
-							gap={2}>
+                            container
+                            sx={{
+                                mt: 4,
+                                gap: 2
+                            }}>
 							<Grid
-								sx={{
+                                sx={{
 									display: 'flex',
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-								item
-								xs={4}>
+                                size={4}>
 								<Typography variant='body1'>
 									تعداد پرونده متادون
 								</Typography>
 							</Grid>
-							<Grid
-								item
-								xs={4}>
+							<Grid size={4}>
 								<TextField
 									value={capacity.Metadon}
 									onChange={e =>
@@ -337,20 +335,17 @@ const Settings = () => {
 								/>
 							</Grid>
 							<Grid
-								sx={{
+                                sx={{
 									display: 'flex',
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-								item
-								xs={4}>
+                                size={4}>
 								<Typography variant='body1'>
 									تعداد پرونده بوپرو
 								</Typography>
 							</Grid>
-							<Grid
-								item
-								xs={4}>
+							<Grid size={4}>
 								<TextField
 									value={capacity.B2}
 									onChange={e =>
@@ -364,20 +359,17 @@ const Settings = () => {
 								/>
 							</Grid>
 							<Grid
-								sx={{
+                                sx={{
 									display: 'flex',
 									alignItems: 'center',
 									paddingLeft: 2,
 								}}
-								item
-								xs={4}>
+                                size={4}>
 								<Typography variant='body1'>
 									تعداد پرونده اوپیوم
 								</Typography>
 							</Grid>
-							<Grid
-								item
-								xs={4}>
+							<Grid size={4}>
 								<TextField
 									value={capacity.Opium}
 									onChange={e =>
@@ -391,13 +383,12 @@ const Settings = () => {
 								/>
 							</Grid>
 							<Grid
-								item
-								xs={8}
-								sx={{
+                                sx={{
 									display: 'flex',
 									justifyContent: 'flex-end',
 									gap: 2,
-								}}>
+								}}
+                                size={8}>
 								{canUpdateStorage && (
 									<Button
 										onClick={handleCancelUpdateStorage}
@@ -419,9 +410,7 @@ const Settings = () => {
 							</Grid>
 						</Grid>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<Box
 							sx={{
 								display: 'flex',
@@ -446,8 +435,8 @@ const Settings = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default Settings;

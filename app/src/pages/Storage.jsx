@@ -35,24 +35,25 @@ const Storage = () => {
 	}, []);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						item
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						xs={12}>
+                        size={12}>
 						<Typography
 							variant='h4'
-							fontWeight='bold'>
+							sx={{
+                                fontWeight: 'bold'
+                            }}>
 							انبار
 						</Typography>
 						<ButtonGroup>
@@ -79,9 +80,7 @@ const Storage = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<DataTable
 							header={gridHeader}
 							data={data}
@@ -89,8 +88,8 @@ const Storage = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default Storage;

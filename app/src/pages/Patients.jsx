@@ -84,8 +84,8 @@ const Patients = () => {
 	}, [isLoading]);
 
 	return (
-		<>
-			<SearchBox
+        <>
+            <SearchBox
 				onCommit={handleCommitSearch}
 				open={showSearchDialog}
 				onClose={handleHideSearch}
@@ -94,22 +94,23 @@ const Patients = () => {
 				content='
 						جستجو بر اساس کد ملی، شماره تلفن و نام بیمار'
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						item
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						xs={12}>
+                        size={12}>
 						<Typography
 							variant='h4'
-							fontWeight='bold'>
+							sx={{
+                                fontWeight: 'bold'
+                            }}>
 							بیماران
 							{isSearch && `؛ جستجو برای: ${searchString}`}
 						</Typography>
@@ -137,9 +138,7 @@ const Patients = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<DataTable
 							header={gridHeader}
 							data={patientList}
@@ -148,9 +147,9 @@ const Patients = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-			<LoadingOverlay open={isLoading} />
-		</>
-	);
+            <LoadingOverlay open={isLoading} />
+        </>
+    );
 };
 
 export default Patients;

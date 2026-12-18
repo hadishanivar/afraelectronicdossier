@@ -40,24 +40,23 @@ const EditUser = ({
 	}, [_data]);
 
 	return (
-		<Dialog
-			slotProps={{
-				backdrop: {
+        <Dialog
+            slotProps={{
+                backdrop: {
 					sx: {
 						backdropFilter: 'blur(3px)',
 					},
 				},
-			}}
-			PaperProps={{ style: { borderRadius: 8 } }}
-			open={userId > 0}>
-			<DialogTitle>ویرایش کاربر</DialogTitle>
-			<DialogContent>
+
+                paper: { style: { borderRadius: 8 } }
+            }}
+            open={userId > 0}>
+            <DialogTitle>ویرایش کاربر</DialogTitle>
+            <DialogContent>
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<TextField
 							label='نام'
 							value={_data?.firstName}
@@ -71,9 +70,7 @@ const EditUser = ({
 							style={{ marginTop: '1rem' }}
 						/>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<TextField
 							label='نام خانوادگی'
 							fullWidth
@@ -87,9 +84,7 @@ const EditUser = ({
 							style={{ marginTop: '1rem' }}
 						/>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<TextField
 							label='رمز عبور'
 							type='password'
@@ -104,9 +99,7 @@ const EditUser = ({
 							helperText='در صورت خالی ماندن، رمز عبور تغییر نمی کند.'
 						/>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<Typography variant='body1'>
 							وضعیت کاربر
 							<Switch
@@ -124,7 +117,7 @@ const EditUser = ({
 					</Grid>
 				</Grid>
 			</DialogContent>
-			<DialogActions>
+            <DialogActions>
 				<Button
 					variant='outlined'
 					onClick={onClose}>
@@ -137,8 +130,8 @@ const EditUser = ({
 					بروزرسانی
 				</Button>
 			</DialogActions>
-		</Dialog>
-	);
+        </Dialog>
+    );
 };
 
 export default EditUser;

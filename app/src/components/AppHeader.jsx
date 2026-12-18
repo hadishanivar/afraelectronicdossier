@@ -39,10 +39,10 @@ const AppHeader = ({ menu }) => {
 	};
 
 	return (
-		<AppBar
+        <AppBar
 			position='sticky'
 			className='print_hide'>
-			<Container>
+            <Container>
 				<Toolbar disableGutters>
 					<Avatar
 						style={{ userSelect: 'none', cursor: 'default' }}
@@ -50,10 +50,12 @@ const AppHeader = ({ menu }) => {
 						alt={appData.fav_alt}
 					/>
 					<Typography
-						ml={2}
 						variant='h6'
 						style={{ cursor: 'default', userSelect: 'none' }}
-						noWrap>
+						noWrap
+						sx={{
+                            ml: 2
+                        }}>
 						{appData.app_name}
 					</Typography>
 					<Box
@@ -105,8 +107,8 @@ const AppHeader = ({ menu }) => {
 					</Box>
 				</Toolbar>
 			</Container>
-		</AppBar>
-	);
+        </AppBar>
+    );
 };
 
 export default AppHeader;

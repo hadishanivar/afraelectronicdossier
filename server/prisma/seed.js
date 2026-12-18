@@ -1,14 +1,30 @@
+import 'dotenv/config';
 import { PrismaClient } from '@prisma/client';
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import bcrypt from 'bcrypt';
 import moment from 'jalali-moment';
 
-const prisma = new PrismaClient();
+// The database URL can be provided via the DATABASE_URL environment variable
+// (e.g. in a .env file). The fallback keeps the previous hardcoded default.
+const url =
+	process.env.DATABASE_URL ||
+	'mysql://afraadmin:@1234@localhost:3306/afrana';
+
+const prisma = new PrismaClient({ adapter: new PrismaMariaDb(url) });
 
 import { fakerFA } from '@faker-js/faker';
 
 const DATA_COUNT = 120;
 
 const userData = [
+	{
+		firstName: 'مدیر',
+		lastName: 'سیستم',
+		username: 'admin',
+		password: bcrypt.hashSync('iE9djbDKQcplAFz6', 10),
+		role: 'SuperAdmin',
+		state: 'Active',
+	},
 	{
 		firstName: 'پرهام',
 		lastName: 'باقی زاده',

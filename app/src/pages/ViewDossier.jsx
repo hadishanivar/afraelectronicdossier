@@ -368,8 +368,8 @@ const ViewDossier = () => {
 	}, [submitDossierNumber]);
 
 	return (
-		<>
-			<Dialog
+        <>
+            <Dialog
 				open={dataRef.current?.dossierNumber === null}
 				slotProps={{
 					backdrop: {
@@ -414,30 +414,31 @@ const ViewDossier = () => {
 					</Button>
 				</DialogActions>
 			</Dialog>
-			<LoadingOverlay open={isLoading} />
-			<ViewAttachment
+            <LoadingOverlay open={isLoading} />
+            <ViewAttachment
 				open={showFile > 0}
 				file={
 					data?.attachments?.find(d => d.id === showFile)?.fileAddress
 				}
 				onClose={() => setShowFile(-1)}
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						item
-						xs={12}>
+                        size={12}>
 						<Typography
-							width='auto'
-							variant='h4'>
+							variant='h4'
+							sx={{
+                                width: 'auto'
+                            }}>
 							مشاهده جزئیات پرونده
 							{isQueue && ' در صف'}
 						</Typography>
@@ -491,9 +492,7 @@ const ViewDossier = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={4}>
+					<Grid size={4}>
 						<Box
 							sx={{
 								display: 'flex',
@@ -529,8 +528,10 @@ const ViewDossier = () => {
 								<TableRow>
 									<TableCell>
 										<Typography
-											fontWeight='bold'
-											variant='body1'>
+											variant='body1'
+											sx={{
+                                                fontWeight: 'bold'
+                                            }}>
 											شماره پرونده
 										</Typography>
 									</TableCell>
@@ -544,8 +545,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										شماره ملی
 									</Typography>
 								</TableCell>
@@ -558,8 +561,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نوع دارو
 									</Typography>
 								</TableCell>
@@ -581,8 +586,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نام
 									</Typography>
 								</TableCell>
@@ -595,8 +602,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نام خانوادگی
 									</Typography>
 								</TableCell>
@@ -609,8 +618,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										جنسیت
 									</Typography>
 								</TableCell>
@@ -626,8 +637,10 @@ const ViewDossier = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										تاریخ تولد
 									</Typography>
 								</TableCell>
@@ -641,9 +654,7 @@ const ViewDossier = () => {
 					</Grid>
 					{!isQueue && (
 						<>
-							<Grid
-								item
-								xs={4}>
+							<Grid size={4}>
 								<Box
 									sx={{
 										display: 'flex',
@@ -653,7 +664,9 @@ const ViewDossier = () => {
 									}}>
 									<Typography
 										variant='h6'
-										mb={1}>
+										sx={{
+                                            mb: 1
+                                        }}>
 										پیوست ها
 									</Typography>
 									{dossierState && (
@@ -672,9 +685,7 @@ const ViewDossier = () => {
 									data={data?.attachments}
 								/>
 							</Grid>
-							<Grid
-								item
-								xs={4}>
+							<Grid size={4}>
 								<Box
 									sx={{
 										display: 'flex',
@@ -684,7 +695,9 @@ const ViewDossier = () => {
 									}}>
 									<Typography
 										variant='h6'
-										mb={1}>
+										sx={{
+                                            mb: 1
+                                        }}>
 										مراجعات بیمار
 									</Typography>
 									{dossierState && (
@@ -708,8 +721,8 @@ const ViewDossier = () => {
 					)}
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default ViewDossier;

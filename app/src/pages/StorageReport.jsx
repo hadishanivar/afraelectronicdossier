@@ -47,13 +47,13 @@ const StorageReport = () => {
 	}, []);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<StorageReportDatePicker
+        <>
+            <LoadingOverlay open={isLoading} />
+            <StorageReportDatePicker
 				view={viewReport}
 				onCancel={() => setViewReport('none')}
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
@@ -61,15 +61,16 @@ const StorageReport = () => {
 					container
 					spacing={4}>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						item
-						xs={12}>
+                        size={12}>
 						<Typography
-							width='auto'
-							variant='h4'>
+							variant='h4'
+							sx={{
+                                width: 'auto'
+                            }}>
 							گزارشات انبار
 						</Typography>
 						<Button
@@ -79,13 +80,13 @@ const StorageReport = () => {
 							بازگشت
 						</Button>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<Typography
-							mb={1}
-							width='auto'
-							variant='h6'>
+                            variant='h6'
+                            sx={{
+                                mb: 1,
+                                width: 'auto'
+                            }}>
 							گزارشات ورود به انبار
 						</Typography>
 						<DataTable
@@ -93,9 +94,7 @@ const StorageReport = () => {
 							data={data.filter(d => d.type === 'NewShipment')}
 						/>
 					</Grid>
-					<Grid
-						item
-						xs={6}>
+					<Grid size={6}>
 						<Box
 							sx={{
 								display: 'flex',
@@ -103,9 +102,11 @@ const StorageReport = () => {
 								alignItems: 'center',
 							}}>
 							<Typography
-								mb={1}
-								width='auto'
-								variant='h6'>
+                                variant='h6'
+                                sx={{
+                                    mb: 1,
+                                    width: 'auto'
+                                }}>
 								گزارشات مصرف
 							</Typography>
 							<ButtonGroup>
@@ -130,8 +131,8 @@ const StorageReport = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default StorageReport;

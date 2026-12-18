@@ -181,30 +181,31 @@ const Receptions = () => {
 	}, [execSearch]);
 
 	return (
-		<>
-			<SearchByDate
+        <>
+            <SearchByDate
 				open={showSearchDialog}
 				onClose={handleHideSearch}
 				dateData={search}
 				dateDispatch={dispatch}
 				onSubmit={() => setExecSearch(true)}
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						item
-						xs={12}>
+                        size={12}>
 						<Typography
 							variant='h4'
-							fontWeight='bold'>
+							sx={{
+                                fontWeight: 'bold'
+                            }}>
 							{execSearch ? 'جستجو در مراجعات' : 'مراجعات'}
 						</Typography>
 						<ButtonGroup>
@@ -231,9 +232,7 @@ const Receptions = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<DataTable
 							header={gridHeader}
 							data={data}
@@ -242,9 +241,9 @@ const Receptions = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-			<LoadingOverlay open={isLoading} />
-		</>
-	);
+            <LoadingOverlay open={isLoading} />
+        </>
+    );
 };
 
 export default Receptions;

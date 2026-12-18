@@ -20,19 +20,20 @@ const SearchBox = ({ content, open, onClose, search, onChange, onCommit }) => {
 	};
 
 	return (
-		<Dialog
-			slotProps={{
-				backdrop: {
+        <Dialog
+            slotProps={{
+                backdrop: {
 					sx: {
 						backdropFilter: 'blur(3px)',
 					},
 				},
-			}}
-			PaperProps={{ style: { borderRadius: 8 } }}
-			open={open}
-			onClose={onCloseHandler}>
-			<DialogTitle>جستجو</DialogTitle>
-			<DialogContent>
+
+                paper: { style: { borderRadius: 8 } }
+            }}
+            open={open}
+            onClose={onCloseHandler}>
+            <DialogTitle>جستجو</DialogTitle>
+            <DialogContent>
 				<DialogContentText>{content}</DialogContentText>
 				<TextField
 					onChange={e => onChange(e.target.value)}
@@ -42,7 +43,7 @@ const SearchBox = ({ content, open, onClose, search, onChange, onCommit }) => {
 					style={{ marginTop: '1rem' }}
 				/>
 			</DialogContent>
-			<DialogActions>
+            <DialogActions>
 				<Button onClick={onCloseHandler}>بستن</Button>
 				<Button
 					onClick={onCommitHandler}
@@ -51,8 +52,8 @@ const SearchBox = ({ content, open, onClose, search, onChange, onCommit }) => {
 					جستجو
 				</Button>
 			</DialogActions>
-		</Dialog>
-	);
+        </Dialog>
+    );
 };
 
 export default SearchBox;

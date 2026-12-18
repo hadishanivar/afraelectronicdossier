@@ -198,9 +198,9 @@ const NewDossier = () => {
 	}, [patientList]);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading || isCapLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading || isCapLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Box
@@ -323,8 +323,8 @@ const NewDossier = () => {
 					</Box>
 				</Box>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default NewDossier;

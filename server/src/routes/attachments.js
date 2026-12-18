@@ -12,7 +12,7 @@ const storage = multer.diskStorage({
 		cb(null, uuid() + '.' + file.originalname.split('.').at(-1)),
 });
 
-const upload = new multer({ storage: storage });
+const upload = multer({ storage: storage });
 
 const attachmentsRouter = express.Router();
 

@@ -38,13 +38,15 @@ const Home = () => {
 	const { role } = useAuthState();
 
 	return (
-		<Fade in={true}>
-			<Box
-				gap={4}
-				height='100%'
-				display='flex'
-				alignItems='center'
-				justifyContent='center'>
+        <Fade in={true}>
+            <Box
+                sx={{
+                    gap: 4,
+                    height: '100%',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center'
+                }}>
 				<ItemContainer href='/patients'>
 					<People style={{ scale: '200%' }} />
 					بیماران
@@ -70,8 +72,8 @@ const Home = () => {
 					</>
 				)}
 			</Box>
-		</Fade>
-	);
+        </Fade>
+    );
 };
 
 export default Home;

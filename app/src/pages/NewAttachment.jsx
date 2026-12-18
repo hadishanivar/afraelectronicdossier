@@ -79,15 +79,15 @@ const NewAttachment = () => {
 	}, [submitData]);
 
 	return (
-		<>
-			<ViewAttachment
+        <>
+            <ViewAttachment
 				isLocal
 				open={showFile}
 				onClose={() => setShowFile(false)}
 				file={file && URL.createObjectURL(file)}
 			/>
-			<LoadingOverlay open={isLoading} />
-			<Fade in={true}>
+            <LoadingOverlay open={isLoading} />
+            <Fade in={true}>
 				<Box
 					sx={{
 						display: 'flex',
@@ -104,8 +104,10 @@ const NewAttachment = () => {
 							flexDirection: 'column',
 						}}>
 						<Typography
-							mb={1}
-							variant='h4'>
+							variant='h4'
+							sx={{
+                                mb: 1
+                            }}>
 							افزودن پیوست
 						</Typography>
 						<TextField
@@ -190,8 +192,8 @@ const NewAttachment = () => {
 					</Box>
 				</Box>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default NewAttachment;

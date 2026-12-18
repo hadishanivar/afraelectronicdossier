@@ -41,7 +41,7 @@ const Authentication = () => {
 	const handleCloseAlert = (e, r) => r !== 'clickaway' && setShowAlert(false);
 
 	return (
-		<Paper
+        <Paper
 			elevation={0}
 			sx={{
 				height: '100vh',
@@ -51,7 +51,7 @@ const Authentication = () => {
 				justifyContent: 'center',
 				borderRadius: 0,
 			}}>
-			<Snackbar
+            <Snackbar
 				open={showAlert}
 				autoHideDuration={5000}
 				onClose={handleCloseAlert}>
@@ -62,7 +62,7 @@ const Authentication = () => {
 					خطا در اعتبار سنجی. مجددا امتحان کنید.
 				</Alert>
 			</Snackbar>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Card
@@ -82,12 +82,16 @@ const Authentication = () => {
 						/>
 					</Box>
 					<Typography
-						mb={4}
-						variant='h4'
-						fontWeight='bold'>
+                        variant='h4'
+                        sx={{
+                            mb: 4,
+                            fontWeight: 'bold'
+                        }}>
 						ورود به سیستم
 					</Typography>
-					<Stack gap={1}>
+					<Stack sx={{
+                        gap: 1
+                    }}>
 						<TextField
 							value={username}
 							onChange={e => setUsername(e.target.value)}
@@ -115,7 +119,7 @@ const Authentication = () => {
 				</Card>
 			</Fade>
 
-			<IconButton
+            <IconButton
 				sx={{
 					position: 'fixed',
 					left: '2rem',
@@ -124,8 +128,8 @@ const Authentication = () => {
 				onClick={toggleColorScheme}>
 				{!isDark ? <DarkMode /> : <LightMode />}
 			</IconButton>
-		</Paper>
-	);
+        </Paper>
+    );
 };
 
 export default Authentication;

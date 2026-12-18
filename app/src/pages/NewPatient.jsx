@@ -105,28 +105,25 @@ const NewPatient = () => {
 	}, [submitData]);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<Typography variant='h4'>بیمار جدید</Typography>
 					</Grid>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							gap: 1,
 							flexDirection: 'column',
 							paddingRight: '14rem',
 						}}
-						item
-						xs={6}>
+                        size={6}>
 						<Tooltip
 							disableInteractive
 							placement='left'
@@ -275,13 +272,12 @@ const NewPatient = () => {
 						/>
 					</Grid>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							gap: 1,
 							flexDirection: 'column',
 						}}
-						item
-						xs={6}>
+                        size={6}>
 						<TextField
 							value={data.address}
 							onChange={e =>
@@ -298,10 +294,7 @@ const NewPatient = () => {
 							variant='outlined'
 						/>
 					</Grid>
-					<Grid
-						sx={{ display: 'flex', justifyContent: 'flex-end' }}
-						item
-						xs={12}>
+					<Grid sx={{ display: 'flex', justifyContent: 'flex-end' }} size={12}>
 						<ButtonGroup>
 							<Button
 								onClick={handleCancel}
@@ -320,8 +313,8 @@ const NewPatient = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default NewPatient;

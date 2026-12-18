@@ -284,26 +284,25 @@ const ViewPatient = () => {
 	];
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<ViewAttachment
+        <>
+            <LoadingOverlay open={isLoading} />
+            <ViewAttachment
 				file={currentFile}
 				onClose={() => setShowAttachment(false)}
 				open={showAttachment}
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						item
-						xs={12}
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
-						}}>
+						}}
+                        size={12}>
 						<Typography variant='h4'>مشخصات بیمار</Typography>
 						<ButtonGroup>
 							<Button
@@ -340,10 +339,7 @@ const ViewPatient = () => {
 							)}
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={5}
-						sx={{ height: '70vh' }}>
+					<Grid sx={{ height: '70vh' }} size={5}>
 						<Table
 							size='small'
 							sx={{
@@ -358,8 +354,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										شماره
 									</Typography>
 								</TableCell>
@@ -372,8 +370,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										شماره ملی
 									</Typography>
 								</TableCell>
@@ -386,8 +386,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نام
 									</Typography>
 								</TableCell>
@@ -415,8 +417,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نام خانوادگی
 									</Typography>
 								</TableCell>
@@ -444,8 +448,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										جنسیت
 									</Typography>
 								</TableCell>
@@ -481,8 +487,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										تاریخ تولد
 									</Typography>
 								</TableCell>
@@ -565,8 +573,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										تلفن همراه
 									</Typography>
 								</TableCell>
@@ -594,8 +604,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										تلفن ثابت
 									</Typography>
 								</TableCell>
@@ -622,10 +634,7 @@ const ViewPatient = () => {
 							</TableRow>
 						</Table>
 					</Grid>
-					<Grid
-						item
-						xs={7}
-						sx={{ height: '70vh' }}>
+					<Grid sx={{ height: '70vh' }} size={7}>
 						<Table
 							sx={{
 								'& td': {
@@ -636,8 +645,10 @@ const ViewPatient = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نشانی محل سکونت
 									</Typography>
 								</TableCell>
@@ -673,7 +684,9 @@ const ViewPatient = () => {
 							}}>
 							<Typography
 								variant='h5'
-								fontWeight='bold'>
+								sx={{
+                                    fontWeight: 'bold'
+                                }}>
 								پیوست ها
 							</Typography>
 							<Collapse in={!isEdit}>
@@ -693,8 +706,8 @@ const ViewPatient = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default ViewPatient;

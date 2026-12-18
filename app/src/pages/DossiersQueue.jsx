@@ -275,8 +275,8 @@ const DossiersQueue = () => {
 	}, [issueDossier]);
 
 	return (
-		<>
-			<SearchBox
+        <>
+            <SearchBox
 				onCommit={handleCommitSearch}
 				open={showSearchDialog}
 				onClose={handleHideSearch}
@@ -286,22 +286,23 @@ const DossiersQueue = () => {
 						جستجو بر اساس شماره پرونده، کد ملی، تلفن همراه و نام
 						بیمار'
 			/>
-			<Fade
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							justifyContent: 'space-between',
 						}}
-						item
-						xs={12}>
+                        size={12}>
 						<Typography
 							variant='h4'
-							fontWeight='bold'>
+							sx={{
+                                fontWeight: 'bold'
+                            }}>
 							پرونده های در صف تشکیل
 							{isSearch && `؛ جستجو برای: ${searchString}`}
 						</Typography>
@@ -329,9 +330,7 @@ const DossiersQueue = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<DataTable
 							header={gridHeader}
 							data={dataList}
@@ -340,9 +339,9 @@ const DossiersQueue = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-			<LoadingOverlay open={isLoading} />
-		</>
-	);
+            <LoadingOverlay open={isLoading} />
+        </>
+    );
 };
 
 export default DossiersQueue;

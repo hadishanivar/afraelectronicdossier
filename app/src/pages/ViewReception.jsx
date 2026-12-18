@@ -99,22 +99,21 @@ const ViewReception = () => {
 	}, []);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
 					<Grid
-						item
-						xs={12}
-						sx={{
+                        sx={{
 							display: 'flex',
 							alignItems: 'center',
 							justifyContent: 'space-between',
-						}}>
+						}}
+                        size={12}>
 						<Typography variant='h4'>
 							مشاهده اطلاعات مراجعه بیمار
 						</Typography>
@@ -134,9 +133,7 @@ const ViewReception = () => {
 							</Button>
 						</ButtonGroup>
 					</Grid>
-					<Grid
-						item
-						xs={4}>
+					<Grid size={4}>
 						<Table
 							size='small'
 							sx={{
@@ -150,8 +147,10 @@ const ViewReception = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										شماره پرونده
 									</Typography>
 								</TableCell>
@@ -164,8 +163,10 @@ const ViewReception = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نام و نام خانوادگی
 									</Typography>
 								</TableCell>
@@ -180,8 +181,10 @@ const ViewReception = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										تاریخ
 									</Typography>
 								</TableCell>
@@ -194,8 +197,10 @@ const ViewReception = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										نوع دارو
 									</Typography>
 								</TableCell>
@@ -219,8 +224,10 @@ const ViewReception = () => {
 							<TableRow>
 								<TableCell>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										مقدار تحویل شده
 									</Typography>
 								</TableCell>
@@ -232,9 +239,7 @@ const ViewReception = () => {
 							</TableRow>
 						</Table>
 					</Grid>
-					<Grid
-						item
-						xs={8}>
+					<Grid size={8}>
 						<Table
 							size='small'
 							sx={{
@@ -249,8 +254,10 @@ const ViewReception = () => {
 										alignItems: 'start',
 									}}>
 									<Typography
-										fontWeight='bold'
-										variant='body1'>
+										variant='body1'
+										sx={{
+                                            fontWeight: 'bold'
+                                        }}>
 										توضیحات
 									</Typography>
 								</TableCell>
@@ -270,8 +277,8 @@ const ViewReception = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default ViewReception;

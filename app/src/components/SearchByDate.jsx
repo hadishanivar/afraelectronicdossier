@@ -45,19 +45,20 @@ const SearchByDate = ({
 	}, [dateData]);
 
 	return (
-		<Dialog
-			slotProps={{
-				backdrop: {
+        <Dialog
+            slotProps={{
+                backdrop: {
 					sx: {
 						backdropFilter: 'blur(3px)',
 					},
 				},
-			}}
-			onClose={onClose}
-			PaperProps={{ style: { borderRadius: 8 } }}
-			open={open}>
-			<DialogTitle>جستجو</DialogTitle>
-			<DialogContent>
+
+                paper: { style: { borderRadius: 8 } }
+            }}
+            onClose={onClose}
+            open={open}>
+            <DialogTitle>جستجو</DialogTitle>
+            <DialogContent>
 				<DialogContentText>
 					<Typography variant='body1'>
 						جستجو بر اساس بازه تاریخی
@@ -209,7 +210,7 @@ const SearchByDate = ({
 					</Box>
 				</Collapse>
 			</DialogContent>
-			<DialogActions>
+            <DialogActions>
 				<Button onClick={onClose}>بستن</Button>
 				<Button
 					onClick={() => {
@@ -221,8 +222,8 @@ const SearchByDate = ({
 					جستجو
 				</Button>
 			</DialogActions>
-		</Dialog>
-	);
+        </Dialog>
+    );
 };
 
 export default SearchByDate;

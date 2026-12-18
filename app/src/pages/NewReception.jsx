@@ -227,17 +227,15 @@ const NewReception = () => {
 	}, [description]);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<Box
 							sx={{
 								display: 'flex',
@@ -270,9 +268,7 @@ const NewReception = () => {
 							</ButtonGroup>
 						</Box>
 					</Grid>
-					<Grid
-						item
-						xs={4}>
+					<Grid size={4}>
 						{!dossier_id && (
 							<Autocomplete
 								size='small'
@@ -370,9 +366,7 @@ const NewReception = () => {
 							}
 						/>
 					</Grid>
-					<Grid
-						item
-						xs={8}>
+					<Grid size={8}>
 						<TextField
 							multiline
 							fullWidth
@@ -386,8 +380,8 @@ const NewReception = () => {
 					</Grid>
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default NewReception;

@@ -114,22 +114,21 @@ const ViewReportChart = () => {
 	}, [isLoading]);
 
 	return (
-		<>
-			<LoadingOverlay open={isLoading} />
-			<Fade
+        <>
+            <LoadingOverlay open={isLoading} />
+            <Fade
 				in={true}
 				unmountOnExit>
 				<Grid container>
 					<Grid
-						sx={{
+                        sx={{
 							display: 'flex',
 							alignItems: 'center',
 							justifyContent: 'space-between',
 							marginBottom: 4,
 						}}
-						className='print_hide'
-						item
-						xs={12}>
+                        className='print_hide'
+                        size={12}>
 						<Typography variant='h4'>گزارش انبار</Typography>
 						<Box
 							sx={{
@@ -197,9 +196,7 @@ const ViewReportChart = () => {
 							</ButtonGroup>
 						</Box>
 					</Grid>
-					<Grid
-						item
-						xs={12}>
+					<Grid size={12}>
 						<Fade
 							in={showChart}
 							unmountOnExit>
@@ -343,7 +340,9 @@ const ViewReportChart = () => {
 								}}>
 								<Typography
 									variant='h5'
-									fontWeight='bold'>
+									sx={{
+                                        fontWeight: 'bold'
+                                    }}>
 									{'خلاصه وضعیت' +
 										(month
 											? ` ${
@@ -446,8 +445,8 @@ const ViewReportChart = () => {
 					</Grid> */}
 				</Grid>
 			</Fade>
-		</>
-	);
+        </>
+    );
 };
 
 export default ViewReportChart;
