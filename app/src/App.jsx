@@ -8,13 +8,14 @@ function App() {
 	const { isAuthenticated } = useAuthState();
 
 	useEffect(() => {
-		// for local server
-		// axios.defaults.baseURL = window.location.href.replace('3000', '4000');
-
-		// for local binary app
-		axios.defaults.baseURL =
-			document.querySelector('#afra_app')?.getAttribute('data-server') ||
-			'';
+		// dev (vite): same-origin relative URLs -> Vite proxies /auth, /patient,
+		// ... to the backend on port 4000 (see vite.config.mjs). No hardcoded
+		// host, so the preview URL and localhost both work.
+		// built app / local binary: explicit server address from index.html.
+		axios.defaults.baseURL = import.meta.env.DEV
+			? ''
+			: document.querySelector('#afra_app')?.getAttribute('data-server') ||
+				'';
 	}, []);
 
 	return isAuthenticated ? <Router /> : <Authentication />;
