@@ -1,7 +1,8 @@
-import { Fade, Typography, Grid, Button, ButtonGroup } from '@mui/material';
-import { Home, Add, Search, Close } from '@mui/icons-material';
+import { Fade, Grid, Button, ButtonGroup } from '@mui/material';
+import { Add, Search, Close } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import LoadingOverlay from '../components/LoadingOverlay';
 import { useEffect, useState, useReducer } from 'react';
 import SearchByDate from '../components/SearchByDate';
@@ -195,42 +196,41 @@ const Receptions = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							{execSearch ? 'جستجو در مراجعات' : 'مراجعات'}
-						</Typography>
-						<ButtonGroup>
-							<Button
-								onClick={() => navigate('/reception/new')}
-								size='small'
-								variant='outlined'
-								startIcon={<Add />}>
-								افزودن
-							</Button>
-							<Button
-								onClick={handleShowSearch}
-								size='small'
-								variant='outlined'
-								startIcon={execSearch ? <Close /> : <Search />}>
-								{execSearch ? 'نمایش لیست اصلی' : 'جستجو'}
-							</Button>
-							<Button
-								onClick={() => navigate('/')}
-								size='small'
-								variant='outlined'
-								startIcon={<Home />}>
-								صفحه اصلی
-							</Button>
-						</ButtonGroup>
+					<Grid size={12}>
+						<PageHeader
+							title={
+								execSearch
+									? 'جستجو در مراجعات'
+									: 'مراجعات'
+							}
+							subtitle='ثبت و پیگیری مراجعات روزانه بیماران'
+							actions={
+								<ButtonGroup>
+									<Button
+										onClick={() =>
+											navigate('/reception/new')
+										}
+										variant='contained'
+										startIcon={<Add />}>
+										افزودن مراجعه
+									</Button>
+									<Button
+										onClick={handleShowSearch}
+										variant='outlined'
+										startIcon={
+											execSearch ? (
+												<Close />
+											) : (
+												<Search />
+											)
+										}>
+										{execSearch
+											? 'نمایش لیست اصلی'
+											: 'جستجو'}
+									</Button>
+								</ButtonGroup>
+							}
+						/>
 					</Grid>
 					<Grid size={12}>
 						<DataTable

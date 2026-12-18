@@ -9,27 +9,39 @@ import NewDossier from '../../pages/NewDossier';
 import ViewDossier from '../../pages/ViewDossier';
 import ViewReception from '../../pages/ViewReception';
 import NewReception from '../../pages/NewReception';
+import {
+	Home as HomeIcon,
+	People,
+	FolderOpen,
+	Queue,
+	MeetingRoom,
+} from '@mui/icons-material';
 
 export const userMenu = [
 	{
 		title: 'صفحه اصلی',
 		href: '/',
+		icon: HomeIcon,
 	},
 	{
 		title: 'بیماران',
 		href: '/patients',
+		icon: People,
 	},
 	{
 		title: 'پرونده ها',
 		href: '/dossiers',
+		icon: FolderOpen,
 	},
 	{
 		title: 'صف پرونده ها',
 		href: '/dossiers/queue',
+		icon: Queue,
 	},
 	{
 		title: 'مراجعات',
 		href: '/receptions',
+		icon: MeetingRoom,
 	},
 ];
 

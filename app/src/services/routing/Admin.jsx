@@ -16,35 +16,51 @@ import ShipmentEntry from '../../pages/ShipmentEntry';
 import StorageReport from '../../pages/StorageReport';
 import NewAttachment from '../../pages/NewAttachment';
 import ViewReportChart from '../../pages/ViewReportChart';
+import {
+	Home as HomeIcon,
+	People,
+	FolderOpen,
+	Queue,
+	MeetingRoom,
+	Warehouse,
+	Settings as SettingsIcon,
+} from '@mui/icons-material';
 
 export const adminMenu = [
 	{
 		title: 'صفحه اصلی',
 		href: '/',
+		icon: HomeIcon,
 	},
 	{
 		title: 'بیماران',
 		href: '/patients',
+		icon: People,
 	},
 	{
 		title: 'پرونده ها',
 		href: '/dossiers',
+		icon: FolderOpen,
 	},
 	{
 		title: 'صف پرونده ها',
 		href: '/dossiers/queue',
+		icon: Queue,
 	},
 	{
 		title: 'مراجعات',
 		href: '/receptions',
+		icon: MeetingRoom,
 	},
 	{
 		title: 'انبار',
 		href: '/storage',
+		icon: Warehouse,
 	},
 	{
 		title: 'تنظیمات',
 		href: '/settings',
+		icon: SettingsIcon,
 	},
 ];
 

@@ -1,18 +1,18 @@
 import {
 	Fade,
 	Grid,
-	Typography,
 	Button,
 	ButtonGroup,
 	Badge,
 	Box,
 } from '@mui/material';
-import { Home, Add, Search, Inventory, Close } from '@mui/icons-material';
+import { Add, Search, Inventory, Close } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import SearchBox from '../components/SearchBox';
 import LoadingOverlay from '../components/LoadingOverlay';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import { useAuthState } from '../services/auth/AuthenticationSystem';
 import { useNotify } from '../services/NotificationSystem';
 import axios from 'axios';
@@ -131,50 +131,45 @@ const Dossiers = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							پرونده ها
-							{isSearch && `؛ جستجو برای: ${searchString}`}
-						</Typography>
-						<ButtonGroup>
-							<Button
-								onClick={() => navigate('/dossier/new')}
-								size='small'
-								variant='outlined'
-								startIcon={<Add />}>
-								افزودن
-							</Button>
-							<Button
-								onClick={handleShowSearch}
-								size='small'
-								variant='outlined'
-								startIcon={!isSearch ? <Search /> : <Close />}>
-								{!isSearch ? 'جستجو' : 'نمایش لیست اصلی'}
-							</Button>
-							<Button
-								onClick={() => navigate('/dossiers/queue')}
-								size='small'
-								variant='outlined'
-								startIcon={<Inventory />}>
-								پرونده های در صف
-							</Button>
-							<Button
-								onClick={() => navigate('/')}
-								size='small'
-								variant='outlined'
-								startIcon={<Home />}>
-								صفحه اصلی
-							</Button>
-						</ButtonGroup>
+					<Grid size={12}>
+						<PageHeader
+							title='پرونده‌ها'
+							subtitle={
+								isSearch
+									? `نتایج جستجو برای: «${searchString}»`
+									: 'فهرست پرونده‌های درمانی فعال و بایگانی‌شده'
+							}
+							actions={
+								<ButtonGroup>
+									<Button
+										onClick={() =>
+											navigate('/dossier/new')
+										}
+										variant='contained'
+										startIcon={<Add />}>
+										افزودن پرونده
+									</Button>
+									<Button
+										onClick={handleShowSearch}
+										variant='outlined'
+										startIcon={
+											!isSearch ? <Search /> : <Close />
+										}>
+										{!isSearch
+											? 'جستجو'
+											: 'نمایش لیست اصلی'}
+									</Button>
+									<Button
+										onClick={() =>
+											navigate('/dossiers/queue')
+										}
+										variant='outlined'
+										startIcon={<Inventory />}>
+										پرونده‌های در صف
+									</Button>
+								</ButtonGroup>
+							}
+						/>
 					</Grid>
 					<Grid size={12}>
 						<DataTable

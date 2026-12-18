@@ -1,10 +1,11 @@
-import { Fade, Typography, Grid, Button, ButtonGroup } from '@mui/material';
-import { Home, Add, Search, Close } from '@mui/icons-material';
+import { Fade, Grid, Button, ButtonGroup } from '@mui/material';
+import { Add, Search, Close } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import SearchBox from '../components/SearchBox';
 import LoadingOverlay from '../components/LoadingOverlay';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import { useNotify } from '../services/NotificationSystem';
 import axios from 'axios';
 import { useAuthState } from '../services/auth/AuthenticationSystem';
@@ -100,44 +101,34 @@ const Patients = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							بیماران
-							{isSearch && `؛ جستجو برای: ${searchString}`}
-						</Typography>
-						<ButtonGroup>
-							<Button
-								onClick={() => navigate('/patient/new')}
-								size='small'
-								variant='outlined'
-								startIcon={<Add />}>
-								افزودن
-							</Button>
-							<Button
-								onClick={handleShowSearch}
-								size='small'
-								variant='outlined'
-								startIcon={!isSearch ? <Search /> : <Close />}>
-								{!isSearch ? 'جستجو' : 'نمایش لیست اصلی'}
-							</Button>
-							<Button
-								onClick={() => navigate('/')}
-								size='small'
-								variant='outlined'
-								startIcon={<Home />}>
-								صفحه اصلی
-							</Button>
-						</ButtonGroup>
-					</Grid>
+				<Grid size={12}>
+					<PageHeader
+						title='بیماران'
+						subtitle={
+							isSearch
+								? `نتایج جستجو برای: «${searchString}»`
+								: 'فهرست تمام مراجعین ثبت‌شده در سیستم'
+						}
+						actions={
+							<ButtonGroup>
+								<Button
+									onClick={() => navigate('/patient/new')}
+									variant='contained'
+									startIcon={<Add />}>
+									افزودن بیمار
+								</Button>
+								<Button
+									onClick={handleShowSearch}
+									variant='outlined'
+									startIcon={
+										!isSearch ? <Search /> : <Close />
+									}>
+									{!isSearch ? 'جستجو' : 'نمایش لیست اصلی'}
+								</Button>
+							</ButtonGroup>
+						}
+					/>
+				</Grid>
 					<Grid size={12}>
 						<DataTable
 							header={gridHeader}
@@ -170,7 +161,6 @@ const gridHeader = [
 		headerName: 'نام',
 		width: 200,
 	},
-	,
 	{
 		field: 'lastName',
 		headerName: 'نام خانوادگی',

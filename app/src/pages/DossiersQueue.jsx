@@ -1,10 +1,11 @@
-import { Fade, Grid, Typography, Button, ButtonGroup } from '@mui/material';
-import { Home, Search, Inventory, Close } from '@mui/icons-material';
+import { Fade, Grid, Button, ButtonGroup } from '@mui/material';
+import { Search, Close } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import SearchBox from '../components/SearchBox';
 import LoadingOverlay from '../components/LoadingOverlay';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import { useNotify, useOkCancelDialog } from '../services/NotificationSystem';
 import { useAuthState } from '../services/auth/AuthenticationSystem';
 import axios from 'axios';
@@ -292,43 +293,34 @@ const DossiersQueue = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							پرونده های در صف تشکیل
-							{isSearch && `؛ جستجو برای: ${searchString}`}
-						</Typography>
-						<ButtonGroup>
-							<Button
-								onClick={handleShowSearch}
-								size='small'
-								variant='outlined'
-								startIcon={!isSearch ? <Search /> : <Close />}>
-								{!isSearch ? 'جستجو' : 'نمایش لیست اصلی'}
-							</Button>
-							<Button
-								onClick={() => navigate('/dossiers')}
-								size='small'
-								variant='outlined'
-								startIcon={<Inventory />}>
-								پرونده ها
-							</Button>
-							<Button
-								onClick={() => navigate('/')}
-								size='small'
-								variant='outlined'
-								startIcon={<Home />}>
-								صفحه اصلی
-							</Button>
-						</ButtonGroup>
+					<Grid size={12}>
+						<PageHeader
+							title='صف پرونده‌های تشکیل'
+							subtitle={
+								isSearch
+									? `نتایج جستجو برای: «${searchString}»`
+									: 'پرونده‌های در انتظار تشکیل در سیستم'
+							}
+							actions={
+								<ButtonGroup>
+									<Button
+										onClick={handleShowSearch}
+										variant='outlined'
+										startIcon={
+											!isSearch ? <Search /> : <Close />
+										}>
+										{!isSearch
+											? 'جستجو'
+											: 'نمایش لیست اصلی'}
+									</Button>
+									<Button
+										onClick={() => navigate('/dossiers')}
+										variant='contained'>
+										پرونده‌ها
+									</Button>
+								</ButtonGroup>
+							}
+						/>
 					</Grid>
 					<Grid size={12}>
 						<DataTable

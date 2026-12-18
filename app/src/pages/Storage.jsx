@@ -1,7 +1,8 @@
-import { Fade, Typography, Grid, Button, ButtonGroup } from '@mui/material';
-import { Home, Add, ViewComfy } from '@mui/icons-material';
+import { Fade, Grid, Button, ButtonGroup } from '@mui/material';
+import { Add, ViewComfy } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import LoadingOverlay from '../components/LoadingOverlay';
 import { useNotify } from '../services/NotificationSystem';
 import { useAuthState } from '../services/auth/AuthenticationSystem';
@@ -43,42 +44,31 @@ const Storage = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							انبار
-						</Typography>
-						<ButtonGroup>
-							<Button
-								onClick={() => navigate('/storage/report')}
-								size='small'
-								variant='outlined'
-								startIcon={<ViewComfy />}>
-								گزارشات
-							</Button>
-							<Button
-								onClick={() => navigate('/storage/entry')}
-								size='small'
-								variant='outlined'
-								startIcon={<Add />}>
-								افزودن موجودی
-							</Button>
-							<Button
-								onClick={() => navigate('/')}
-								size='small'
-								variant='outlined'
-								startIcon={<Home />}>
-								صفحه اصلی
-							</Button>
-						</ButtonGroup>
+					<Grid size={12}>
+						<PageHeader
+							title='انبار'
+							subtitle='موجودی داروها، تراکنش‌ها و گزارشات انبار'
+							actions={
+								<ButtonGroup>
+									<Button
+										onClick={() =>
+											navigate('/storage/report')
+										}
+										variant='outlined'
+										startIcon={<ViewComfy />}>
+										گزارشات
+									</Button>
+									<Button
+										onClick={() =>
+											navigate('/storage/entry')
+										}
+										variant='contained'
+										startIcon={<Add />}>
+										افزودن موجودی
+									</Button>
+								</ButtonGroup>
+							}
+						/>
 					</Grid>
 					<Grid size={12}>
 						<DataTable

@@ -2,12 +2,7 @@ import { useMemo } from 'react';
 import { Container, Paper } from '@mui/material';
 import AppHeader from '../../components/AppHeader';
 import ErrorPage from '../../pages/ErrorPage';
-import {
-	createBrowserRouter,
-	createHashRouter,
-	Outlet,
-	RouterProvider,
-} from 'react-router-dom';
+import { createHashRouter, Outlet, RouterProvider } from 'react-router-dom';
 import { useAuthState } from '../auth/AuthenticationSystem';
 import { adminMenu, adminRoutes } from './Admin';
 import { userMenu, userRoutes } from './User';
@@ -37,9 +32,11 @@ const Router = () => {
 						<>
 							<AppHeader menu={menu} />
 							<Container
-								style={{
-									paddingTop: '1rem',
-									height: '90vh',
+								maxWidth='lg'
+								sx={{
+									py: { xs: 2, sm: 3 },
+									px: { xs: 2, sm: 3 },
+									minHeight: 'calc(100vh - 64px)',
 								}}>
 								<NotificationSystem>
 									<Outlet />
@@ -62,12 +59,16 @@ const Router = () => {
 	);
 
 	return (
-		<>
-			<Paper
-				sx={{ borderRadius: 0, height: '100vh', overflow: 'hidden' }}>
-				<RouterProvider router={router} />
-			</Paper>
-		</>
+		<Paper
+			square
+			sx={{
+				borderRadius: 0,
+				height: '100vh',
+				overflow: 'auto',
+				bgcolor: 'background.default',
+			}}>
+			<RouterProvider router={router} />
+		</Paper>
 	);
 };
 

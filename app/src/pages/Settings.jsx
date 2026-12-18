@@ -1,7 +1,8 @@
 import { Fade, Typography, Grid, Button, TextField, Box } from '@mui/material';
-import { Add, Home, Save, Delete, Edit } from '@mui/icons-material';
+import { Add, Save, Delete, Edit } from '@mui/icons-material';
 import { useNavigate } from 'react-router-dom';
 import DataTable from '../components/DataTable';
+import PageHeader from '../components/PageHeader';
 import LoadingOverlay from '../components/LoadingOverlay';
 import axios from 'axios';
 import { useState, useEffect, useRef, useReducer } from 'react';
@@ -281,26 +282,11 @@ const Settings = () => {
 				<Grid
 					container
 					spacing={4}>
-					<Grid
-                        sx={{
-							display: 'flex',
-							justifyContent: 'space-between',
-						}}
-                        size={12}>
-						<Typography
-							variant='h4'
-							sx={{
-                                fontWeight: 'bold'
-                            }}>
-							تنظیمات
-						</Typography>
-						<Button
-							onClick={() => navigate('/')}
-							size='small'
-							variant='outlined'
-							startIcon={<Home />}>
-							صفحه اصلی
-						</Button>
+					<Grid size={12}>
+						<PageHeader
+							title='تنظیمات'
+							subtitle='مدیریت کاربران، ظرفیت پذیرش و پیکربندی سیستم'
+						/>
 					</Grid>
 					<Grid size={6}>
 						<Typography variant='h6'>ظرفیت پذیرش</Typography>
